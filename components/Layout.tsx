@@ -28,7 +28,7 @@ const Layout: React.FC = () => {
   // Set URL for QR Code properly
   useEffect(() => {
       if (typeof window !== 'undefined') {
-          const url = "https://mairie-de-ziguinchor.vercel.app/";
+          const url = "https://ville-de-ziguinchor.vercel.app/";
           setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(url)}&bgcolor=ffffff`);
       }
   }, []);
