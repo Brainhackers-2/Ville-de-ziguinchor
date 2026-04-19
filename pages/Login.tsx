@@ -5,12 +5,14 @@ import { useAuth } from '../context/AuthContext';
 import { useSiteImages } from '../context/ImageContext';
 import { useNotification } from '../components/NotificationSystem';
 import HeroSlideshow from '../components/HeroSlideshow';
+import SafeImage from '../components/SafeImage';
 
 const Login: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'citizen' | 'agent'>('citizen');
   const [isRegistering, setIsRegistering] = useState(false);
   const { getImage } = useSiteImages();
   const { addNotification } = useNotification();
+  const siteLogo = getImage('site_logo') || '';
   
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -139,8 +141,12 @@ const Login: React.FC = () => {
       <div className="relative z-10 w-full max-w-md">
         <div className="text-center mb-8">
             <Link to="/" className="inline-block group">
-                <div className="h-20 w-20 bg-white rounded-full mx-auto flex items-center justify-center text-zig-green border-4 border-zig-gold shadow-2xl transform transition-transform group-hover:scale-110 duration-500">
-                    <i className="fas fa-landmark text-3xl"></i>
+                <div className="h-24 w-24 bg-white rounded-full mx-auto flex items-center justify-center border-4 border-zig-gold shadow-2xl transform transition-transform group-hover:scale-110 duration-500 overflow-hidden">
+                    <SafeImage 
+                      src={siteLogo} 
+                      alt="Logo Ziguinchor" 
+                      className="w-full h-full object-contain p-1"
+                    />
                 </div>
             </Link>
             <h1 className="mt-6 text-3xl font-black text-white font-heading uppercase tracking-tighter">
